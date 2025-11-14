@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PEPE</title>
+
+  <!-- FUENTES -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <!-- ICONOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+
+  <!-- ESTILOS -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <h1 class="hero-logo">PEPE</h1>
+  </header>
+
+  <!-- HEADER FIJO -->
+  <header class="fixed-header">
+    <div class="header-inner">
+      <h1 class="logo">PEPE</h1>
+      <nav class="nav">
+        <a href="#" data-category="all">Colección</a>
+        <a href="#hombre" data-category="men's clothing">Hombre</a>
+        <a href="#mujer" data-category="women's clothing">Mujer</a>
+        <a href="#tecnologia" data-category="electronics">Tecnología</a>
+        <a href="#joyeria" data-category="jewelery">Joyería</a>
+        <a href="#" data-contact>Contact</a>
+      </nav>
+      <div class="actions">
+        <button id="search-btn" class="icon-btn" title="Buscar">
+          <i class="fas fa-search"></i>
+        </button>
+        <button id="cart-btn" class="icon-btn" title="Carrito">
+          <i class="fas fa-shopping-cart"></i>
+          <span id="cart-count" class="badge">0</span>
+        </button>
+        <button id="user-btn" class="icon-btn user-btn" title="Mi cuenta">
+          <i class="fas fa-user" id="user-icon"></i>
+          <span id="user-name" class="user-name"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BÚSQUEDA -->
+  <div id="search-overlay" class="overlay">
+    <div class="search-box">
+      <input id="search-input" type="text" placeholder="Buscar productos..." autofocus/>
+      <button id="close-search">x</button>
+    </div>
+  </div>
+
+  <!-- CARRITO LATERAL -->
+  <div id="mini-cart" class="mini-cart">
+    <div class="cart-header">
+      <h3>Tu Carrito</h3>
+      <button id="close-cart" class="close-cart">×</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <strong id="cart-total">$0.00</strong>
+      </div>
+      <div class="cart-actions">
+        <button id="clear-cart" class="clear-cart-btn">Vaciar carrito</button>
+        <button class="checkout-btn">Finalizar compra</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE PRODUCTO -->
+  <div id="product-modal" class="modal">
+    <div class="modal-content">
+      <button id="close-modal" class="close-modal">×</button>
+
+      <div class="modal-body">
+        <div class="modal-image">
+          <img id="modal-image" src="" alt="" loading="lazy">
+        </div>
+
+        <div class="modal-info">
+          <h3 id="modal-title"></h3>
+          <p id="modal-price" class="price"></p>
+
+          <div class="modal-meta">
+            <div id="modal-rating" class="rating"></div>
+          </div>
+
+          <p id="modal-description" class="description"></p>
+
+          <button id="modal-add-cart" class="add-to-cart">
+            Añadir al carrito
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE USUARIO (MEJORADO) -->
+  <div id="user-modal" class="modal user-modal">
+    <div class="modal-content user-modal-content">
+      <button id="close-user-modal" class="close-modal">×</button>
+
+      <!-- LOGIN -->
+      <div id="login-form" class="auth-form">
+        <h3>Iniciar Sesión</h3>
+        <p class="auth-subtitle">Accede a tu cuenta PEPE</p>
+
+        <div class="input-group">
+          <i class="fas fa-envelope input-icon"></i>
+          <input type="email" id="login-email" placeholder="Email" required />
+        </div>
+
+        <div class="input-group">
+          <i class="fas fa-lock input-icon"></i>
+          <input type="password" id="login-password" placeholder="Contraseña" required />
+          <button type="button" id="toggle-login-pass" class="toggle-pass">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+
+        <button id="login-submit" class="auth-btn primary">Entrar</button>
+        <p class="toggle-auth">
+          ¿No tienes cuenta? <span id="show-register">Regístrate aquí</span>
+        </p>
+      </div>
+
+      <!-- REGISTRO -->
+      <div id="register-form" class="auth-form" style="display:none;">
+        <h3>Crear Cuenta</h3>
+        <p class="auth-subtitle">Únete a la elegancia PEPE</p>
+
+        <div class="input-group">
+          <i class="fas fa-user input-icon"></i>
+          <input type="text" id="register-name" placeholder="Nombre completo" required />
+        </div>
+
+        <div class="input-group">
+          <i class="fas fa-envelope input-icon"></i>
+          <input type="email" id="register-email" placeholder="Email" required />
+        </div>
+
+        <div class="input-group">
+          <i class="fas fa-lock input-icon"></i>
+          <input type="password" id="register-password" placeholder="Contraseña (mín. 6)" required />
+          <button type="button" id="toggle-register-pass" class="toggle-pass">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+
+        <button id="register-submit" class="auth-btn primary">Registrarse</button>
+        <p class="toggle-auth">
+          ¿Ya tienes cuenta? <span id="show-login">Inicia sesión</span>
+        </p>
+      </div>
+
+      <!-- PERFIL -->
+      <div id="user-profile" style="display:none; text-align:center;">
+        <div class="profile-avatar">
+          <span id="profile-initial"></span>
+        </div>
+        <h3 id="profile-name" class="profile-name"></h3>
+        <p id="profile-email" class="profile-email"></p>
+        <button id="logout-btn" class="auth-btn logout">Cerrar Sesión</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="container">
+      <!-- VOLVER -->
+      <div id="back-to-collection" class="back-btn" style="display:none;">
+        <button onclick="showAll()">
+          <i class="fas fa-arrow-left"></i> Volver a Colección Completa
+        </button>
+      </div>
+
+      <!-- CARRUSEL -->
+      <section class="featured">
+        <h2>Destacados</h2>
+        <div class="carousel-container">
+          <div class="carousel-tv-antennas">
+            <div class="antenna"><div class="antenna-tip"></div></div>
+            <div class="antenna"><div class="antenna-tip"></div></div>
+          </div>
+          <div id="carousel" class="carousel"></div>
+          <button id="prev-btn" class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+          <button id="next-btn" class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+          <div id="carousel-dots" class="carousel-dots"></div>
+        </div>
+      </section>
+
+      <!-- CATÁLOGO -->
+      <section class="catalog" id="catalog">
+        <h2 id="section-title">Colección</h2>
+        <div id="products" class="grid"></div>
+        <div id="pagination" class="pagination"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 Que elegancia la de francia...D’oh.</p>
+  </footer>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>
